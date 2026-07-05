@@ -15,18 +15,11 @@
     </script>
     <style>
         body { font-family: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif; }
-        /* Prevent text selection when viewing encrypted link */
-        .secure-view {
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col justify-between overflow-x-hidden transition-colors duration-200">
 
-    <!-- Header exactly as requested -->
+    <!-- Header -->
     <header id="site-header" class="bg-white dark:bg-gray-800 p-3 sm:p-4 shadow-md border-b border-gray-200 dark:border-gray-700 flex items-center justify-between z-50">
         
         <!-- Header Left: GitHub Icon -->
@@ -60,13 +53,13 @@
                     <input type="url" id="original-url" data-i18n="placeholderUrl" placeholder="এখানে অরিজিনাল লিংক পেস্ট করুন..." class="w-full p-3 rounded-lg bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
                 </div>
 
-                <button id="btn-generate" data-i18n="btnGenerate" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold p-3 rounded-lg transition duration-200 cursor-pointer shadow-md">সুরক্ষিত লিংক তৈরি করুন</button>
+                <button id="btn-generate" data-i18n="btnGenerate" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold p-3 rounded-lg transition duration-200 cursor-pointer shadow-md">অ্যানোনিমাস লিংক তৈরি করুন</button>
                 
                 <div id="result-box" class="mt-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-indigo-500/30 hidden">
                     <p data-i18n="dedicatedLink" class="text-xs text-indigo-500 font-semibold mb-1">আপনার সুরক্ষিত লিংক:</p>
                     <div class="flex items-center space-x-2">
                         <input type="text" id="generated-link" readonly class="w-full p-2 text-xs rounded bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300">
-                        <button id="btn-copy" data-i18n="btnCopy" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 text-xs rounded font-bold transition cursor-pointer whitespace-nowrap">Copy & Open</button>
+                        <button id="btn-copy" data-i18n="btnCopy" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 text-xs rounded font-bold transition cursor-pointer whitespace-nowrap">Copy & Test</button>
                     </div>
                 </div>
             </div>
@@ -77,36 +70,24 @@
                     <span id="wiki-arrow" class="transform transition-transform duration-200">▼</span>
                 </button>
                 <div id="wiki-content" class="p-4 border-t border-gray-200 dark:border-gray-700 text-sm space-y-3 hidden bg-white dark:bg-gray-800/40 text-gray-600 dark:text-gray-300">
-                    <p id="wiki-intro-text" data-i18n="wikiIntro" class="text-indigo-500 font-bold border-b border-gray-100 dark:border-gray-700 pb-2">আমাদের প্রফেশনাল কোর্স বা গাইডের লিংকগুলো যেন কেউ সহজেই কপি বা চুরি করতে না পারে, সেজন্য LinkVault তৈরি করা হয়েছে। এটি অরিজিনাল লিংককে এনক্রিপ্ট করে এবং ফ্রিকশন তৈরি করে।</p>
+                    <p id="wiki-intro-text" data-i18n="wikiIntro" class="text-indigo-500 font-bold border-b border-gray-100 dark:border-gray-700 pb-2">আমাদের প্রফেশনাল কোর্স বা গাইডের লিংকগুলো যেন কেউ সহজেই কপি বা চুরি করতে না পারে, সেজন্য LinkVault তৈরি করা হয়েছে। এটি অরিজিনাল লিংককে এনক্রিপ্ট করে হাইড করে রাখে।</p>
                     <p data-i18n="wikiStep1">১. আপনার কাঙ্ক্ষিত গুগল ড্রাইভ, ডক বা যেকোনো ওয়েব লিংক বক্সে পেস্ট করুন।</p>
-                    <p data-i18n="wikiStep2">২. 'সুরক্ষিত লিংক তৈরি করুন' বাটনে ক্লিক করুন।</p>
-                    <p data-i18n="wikiStep3">৩. এনক্রিপ্টেড লিংকটি কপি করুন এবং কাস্টমার বা ভিজিটরদের সাথে শেয়ার করুন। লিংক ওপেন করলে অরিজিনাল লিংক হাইড থাকবে এবং রাইট-ক্লিক ডিজেবল থাকবে।</p>
+                    <p data-i18n="wikiStep2">২. 'অ্যানোনিমাস লিংক তৈরি করুন' বাটনে ক্লিক করুন।</p>
+                    <p data-i18n="wikiStep3">৩. এনক্রিপ্টেড লিংকটি কপি করুন এবং শেয়ার করুন। লিংকটিতে ক্লিক করলে এটি স্বয়ংক্রিয়ভাবে অরিজিনাল ওয়েবসাইটে রিডাইরেক্ট হবে, ফলে শেয়ার করা লিংকটি সম্পূর্ণ anonymous থাকবে।</p>
                 </div>
             </div>
         </div>
 
-        <!-- Secure Viewer -->
-        <div id="viewer-view" class="fixed inset-0 w-screen h-screen bg-gray-100 dark:bg-gray-900 hidden z-40 flex-col">
-            <div id="iframe-container" class="w-full h-full relative">
-                <!-- Iframe loads here -->
-            </div>
-            
-            <!-- Floating Fullscreen Button -->
-            <button id="btn-fullscreen" class="absolute bottom-6 right-6 z-50 bg-black/60 hover:bg-black/90 text-white p-3 rounded-xl transition-opacity duration-300 opacity-100 flex items-center justify-center cursor-pointer border border-gray-700 shadow-lg" title="Toggle Fullscreen">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
-            </button>
-        </div>
-
     </main>
 
-    <!-- Footer exactly as requested -->
+    <!-- Footer -->
     <footer id="site-footer" class="bg-white dark:bg-gray-800 py-4 text-center text-xs text-gray-500 border-t border-gray-200 dark:border-gray-700 relative z-50">
         <div class="flex justify-center items-center">
             <span>Developed by <a href="https://linktr.ee/Rahul24Index" target="_blank" class="text-indigo-500 hover:underline font-semibold text-sm ml-1">Rahul24Index</a> ❤️</span>
         </div>
     </footer>
 
-    <!-- Decoder Modal exactly as requested structure -->
+    <!-- Decoder Modal -->
     <div id="decoder-modal" class="fixed inset-0 bg-black/70 hidden z-[100] flex items-center justify-center p-4">
         <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 w-full max-w-md shadow-2xl border border-gray-200 dark:border-gray-700 relative">
             <button id="btn-decoder-close" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 text-2xl leading-none font-bold cursor-pointer">&times;</button>
@@ -124,6 +105,7 @@
         </div>
     </div>
 
+    <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 bg-indigo-500 text-white font-bold px-5 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-[200]">
         <span id="toast-msg">✅ লিংকটি কপি হয়েছে!</span>
     </div>
@@ -138,13 +120,13 @@
                 title: "🛡️ LinkVault", heading: "লিংক এনক্রিপ্ট করুন", 
                 labelUrl: "গুগল ড্রাইভ, ডক বা যেকোনো ওয়েব লিংক",
                 placeholderUrl: "এখানে অরিজিনাল লিংক পেস্ট করুন...",
-                btnGenerate: "সুরক্ষিত লিংক তৈরি করুন",
-                dedicatedLink: "আপনার সুরক্ষিত লিংক:", btnCopy: "Copy & Open", wikiTitle: "📖 এটি কিভাবে কাজ করে?",
-                wikiIntro: "আমাদের প্রফেশনাল কোর্স বা গাইডের লিংকগুলো যেন কেউ সহজেই কপি বা চুরি করতে না পারে, সেজন্য LinkVault তৈরি করা হয়েছে। এটি অরিজিনাল লিংককে এনক্রিপ্ট করে এবং ফ্রিকশন তৈরি করে।",
+                btnGenerate: "অ্যানোনিমাস লিংক তৈরি করুন",
+                dedicatedLink: "আপনার সুরক্ষিত লিংক:", btnCopy: "Copy & Test", wikiTitle: "📖 এটি কিভাবে কাজ করে?",
+                wikiIntro: "আমাদের প্রফেশনাল কোর্স বা গাইডের লিংকগুলো যেন কেউ সহজেই কপি বা চুরি করতে না পারে, সেজন্য LinkVault তৈরি করা হয়েছে। এটি অরিজিনাল লিংককে এনক্রিপ্ট করে হাইড করে রাখে।",
                 wikiStep1: "১. আপনার কাঙ্ক্ষিত গুগল ড্রাইভ, ডক বা যেকোনো ওয়েব লিংক বক্সে পেস্ট করুন।",
-                wikiStep2: "২. 'সুরক্ষিত লিংক তৈরি করুন' বাটনে ক্লিক করুন।",
-                wikiStep3: "৩. এনক্রিপ্টেড লিংকটি কপি করুন এবং কাস্টমার বা ভিজিটরদের সাথে শেয়ার করুন। লিংক ওপেন করলে অরিজিনাল লিংক হাইড থাকবে এবং রাইট-ক্লিক ডিজেবল থাকবে।",
-                toast: "✅ লিংকটি কপি হয়েছে এবং ওপেন হচ্ছে!",
+                wikiStep2: "২. 'অ্যানোনিমাস লিংক তৈরি করুন' বাটনে ক্লিক করুন।",
+                wikiStep3: "৩. এনক্রিপ্টেড লিংকটি কপি করুন এবং শেয়ার করুন। লিংকটিতে ক্লিক করলে এটি স্বয়ংক্রিয়ভাবে অরিজিনাল ওয়েবসাইটে রিডাইরেক্ট হবে, ফলে শেয়ার করা লিংকটি সম্পূর্ণ anonymous থাকবে।",
+                toast: "✅ লিংকটি কপি হয়েছে!",
                 decodeTitle: "লিংক ডিকোড করুন", decodeLabel: "LinkVault এনকোডেড লিংক পেস্ট করুন", decodeOriginal: "অরিজিনাল লিংক:",
                 placeholderDecode: "আপনার এনকোডেড লিংক এখানে পেস্ট করুন...", placeholderOriginal: "অরিজিনাল লিংক এখানে দেখাবে...",
                 toastDecode: "✅ অরিজিনাল লিংক কপি হয়েছে!"
@@ -153,13 +135,13 @@
                 title: "🛡️ LinkVault", heading: "Encrypt Your Link", 
                 labelUrl: "Google Drive, Docs, or any Web URL",
                 placeholderUrl: "Paste original link here...",
-                btnGenerate: "Generate Secure Link",
-                dedicatedLink: "Your Secure Link:", btnCopy: "Copy & Open", wikiTitle: "📖 How It Works?",
-                wikiIntro: "LinkVault is designed to protect your professional course or guide links from being easily copied or stolen by adding encryption and friction.",
+                btnGenerate: "Generate Anonymous Link",
+                dedicatedLink: "Your Secure Link:", btnCopy: "Copy & Test", wikiTitle: "📖 How It Works?",
+                wikiIntro: "LinkVault is designed to protect your professional links from being easily copied from text by hiding them behind an encrypted URL.",
                 wikiStep1: "1. Paste your desired Google Drive, Docs, or web link into the box.",
-                wikiStep2: "2. Click on 'Generate Secure Link'.",
-                wikiStep3: "3. Copy the encrypted link and share it. When opened, the original URL is hidden and right-click is disabled.",
-                toast: "✅ Link copied and opening!",
+                wikiStep2: "2. Click on 'Generate Anonymous Link'.",
+                wikiStep3: "3. Copy and share the encrypted link. When someone clicks it, they will be seamlessly redirected to the original destination, keeping the shared link anonymous.",
+                toast: "✅ Link copied successfully!",
                 decodeTitle: "Decode Link", decodeLabel: "Paste LinkVault Encoded Link", decodeOriginal: "Original Link:",
                 placeholderDecode: "Paste your encoded URL here...", placeholderOriginal: "Original link will appear here...",
                 toastDecode: "✅ Original link copied!"
@@ -204,7 +186,7 @@
             document.documentElement.classList.toggle('dark', currentTheme === 'dark');
         });
 
-        // Wiki Toggle logic[cite: 1]
+        // Wiki Toggle logic
         document.getElementById('wiki-toggle').addEventListener('click', () => {
             const content = document.getElementById('wiki-content');
             const arrow = document.getElementById('wiki-arrow');
@@ -212,15 +194,7 @@
             arrow.classList.toggle('rotate-180');
         });
 
-        // Fullscreen Logic
-        document.getElementById('btn-fullscreen').addEventListener('click', (e) => {
-            e.stopPropagation();
-            const viewerView = document.getElementById('viewer-view');
-            if (!document.fullscreenElement) { viewerView.requestFullscreen().catch(err => console.log(err)); } 
-            else { document.exitFullscreen(); }
-        });
-
-        // Encryption / Decryption Functions (Custom XOR + Base64 for friction)
+        // Encryption / Decryption Functions (Custom XOR + Base64)
         function encryptUrl(url) {
             let xorStr = "";
             for (let i = 0; i < url.length; i++) {
@@ -238,17 +212,6 @@
                 }
                 return result;
             } catch (e) { return null; }
-        }
-
-        // Handle iframe formatting (e.g. Drive view to preview)
-        function formatUrlForIframe(url) {
-            if (url.includes('drive.google.com/file/d/') && url.includes('/view')) {
-                return url.replace('/view', '/preview');
-            }
-            if (url.includes('docs.google.com') && url.includes('/edit')) {
-                return url.replace('/edit', '/preview');
-            }
-            return url;
         }
 
         // Generation Logic
@@ -301,50 +264,21 @@
             }
         });
 
-        // Anti-Inspect & Friction Logic (Only activates if viewing an encrypted link)
-        function enableAntiInspectFriction() {
-            document.body.classList.add('secure-view');
-            // Disable right click
-            document.addEventListener('contextmenu', event => event.preventDefault());
-            // Disable F12, Ctrl+Shift+I, Ctrl+U
-            document.onkeydown = function(e) {
-                if (e.keyCode == 123) return false; // F12
-                if (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) {
-                    return false;
-                }
-                if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
-                    return false; // Ctrl+U
-                }
-            };
-        }
-
-        // Init: Check URL Params
+        // Init: Check URL Params for Redirect
         const urlParams = new URLSearchParams(window.location.search);
         const encodedLinkData = urlParams.get('link');
 
         if (encodedLinkData) {
-            // Setup Viewer Mode
             const originalUrl = decryptUrl(encodedLinkData);
             
             if (originalUrl) {
-                document.getElementById('site-header').classList.add('hidden');
-                document.getElementById('site-footer').classList.add('hidden');
-                document.getElementById('generator-view').classList.add('hidden');
-                
-                const viewerView = document.getElementById('viewer-view');
-                viewerView.classList.remove('hidden');
-                viewerView.classList.add('flex');
-                
-                const iframeUrl = formatUrlForIframe(originalUrl);
-                document.getElementById('iframe-container').innerHTML = `<iframe src="${iframeUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
-                
-                enableAntiInspectFriction();
+                // Instantly redirect the user to the original website
+                window.location.replace(originalUrl);
             } else {
                 alert("ভুল লিংক বা ডেটা করাপ্টেড!");
-                document.getElementById('generator-view').classList.remove('hidden');
+                // Remove the URL parameter so the UI loads cleanly
+                window.history.replaceState({}, document.title, window.location.pathname);
             }
-        } else {
-            document.getElementById('generator-view').classList.remove('hidden');
         }
     </script>
 </body>
