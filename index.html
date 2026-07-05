@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkVault - Secure Your Links</title>
+    <title>PrimeAccess - Secure Link Shortener</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,19 +21,15 @@
 
     <!-- Header -->
     <header id="site-header" class="bg-white dark:bg-gray-800 p-3 sm:p-4 shadow-md border-b border-gray-200 dark:border-gray-700 flex items-center justify-between z-50">
-        
-        <!-- Header Left: GitHub Icon -->
         <div class="flex-1 flex justify-start">
-            <a href="https://github.com/Rahul24Now/linkvault/" target="_blank" class="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors flex items-center gap-2 font-medium text-sm" title="View Source on GitHub">
+            <a href="https://github.com/Rahul24Now/primeaccess/" target="_blank" class="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors flex items-center gap-2 font-medium text-sm" title="View Source on GitHub">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 <span class="hidden sm:inline">GitHub</span>
             </a>
         </div>
         
-        <!-- Header Center: Title -->
-        <h1 data-i18n="title" class="text-xl sm:text-2xl font-bold text-indigo-500 tracking-wide text-center flex-none">🛡️ LinkVault</h1>
+        <h1 data-i18n="title" class="text-xl sm:text-2xl font-bold text-indigo-500 tracking-wide text-center flex-none">🚀 PrimeAccess</h1>
         
-        <!-- Header Right: Controls -->
         <div class="flex-1 flex items-center justify-end space-x-2 sm:space-x-3">
             <button id="btn-decoder-open" class="p-1 sm:p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition text-base sm:text-lg cursor-pointer" title="Decode Link">🔍</button>
             <button id="btn-lang" class="p-1 sm:p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center justify-center" title="Switch Language">🌐 EN</button>
@@ -45,7 +41,7 @@
         
         <!-- Generator View -->
         <div id="generator-view" class="w-full max-w-lg bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 space-y-4">
-            <h2 data-i18n="heading" class="text-xl font-semibold text-center text-gray-800 dark:text-gray-200">লিংক এনক্রিপ্ট করুন</h2>
+            <h2 data-i18n="heading" class="text-xl font-semibold text-center text-gray-800 dark:text-gray-200">লিংক শর্ট ও এনক্রিপ্ট করুন</h2>
             
             <div class="space-y-4">
                 <div>
@@ -53,10 +49,10 @@
                     <input type="url" id="original-url" data-i18n="placeholderUrl" placeholder="এখানে অরিজিনাল লিংক পেস্ট করুন..." class="w-full p-3 rounded-lg bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
                 </div>
 
-                <button id="btn-generate" data-i18n="btnGenerate" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold p-3 rounded-lg transition duration-200 cursor-pointer shadow-md">অ্যানোনিমাস লিংক তৈরি করুন</button>
+                <button id="btn-generate" data-i18n="btnGenerate" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold p-3 rounded-lg transition duration-200 cursor-pointer shadow-md">শর্ট ও এনক্রিপ্ট করুন</button>
                 
                 <div id="result-box" class="mt-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-indigo-500/30 hidden">
-                    <p data-i18n="dedicatedLink" class="text-xs text-indigo-500 font-semibold mb-1">আপনার সুরক্ষিত লিংক:</p>
+                    <p data-i18n="dedicatedLink" class="text-xs text-indigo-500 font-semibold mb-1">আপনার শর্ট লিংক:</p>
                     <div class="flex items-center space-x-2">
                         <input type="text" id="generated-link" readonly class="w-full p-2 text-xs rounded bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300">
                         <button id="btn-copy" data-i18n="btnCopy" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 text-xs rounded font-bold transition cursor-pointer whitespace-nowrap">Copy & Test</button>
@@ -70,14 +66,13 @@
                     <span id="wiki-arrow" class="transform transition-transform duration-200">▼</span>
                 </button>
                 <div id="wiki-content" class="p-4 border-t border-gray-200 dark:border-gray-700 text-sm space-y-3 hidden bg-white dark:bg-gray-800/40 text-gray-600 dark:text-gray-300">
-                    <p id="wiki-intro-text" data-i18n="wikiIntro" class="text-indigo-500 font-bold border-b border-gray-100 dark:border-gray-700 pb-2">আমাদের প্রফেশনাল কোর্স বা গাইডের লিংকগুলো যেন কেউ সহজেই কপি বা চুরি করতে না পারে, সেজন্য LinkVault তৈরি করা হয়েছে। এটি অরিজিনাল লিংককে এনক্রিপ্ট করে হাইড করে রাখে।</p>
-                    <p data-i18n="wikiStep1">১. আপনার কাঙ্ক্ষিত গুগল ড্রাইভ, ডক বা যেকোনো ওয়েব লিংক বক্সে পেস্ট করুন।</p>
-                    <p data-i18n="wikiStep2">২. 'অ্যানোনিমাস লিংক তৈরি করুন' বাটনে ক্লিক করুন।</p>
-                    <p data-i18n="wikiStep3">৩. এনক্রিপ্টেড লিংকটি কপি করুন এবং শেয়ার করুন। লিংকটিতে ক্লিক করলে এটি স্বয়ংক্রিয়ভাবে অরিজিনাল ওয়েবসাইটে রিডাইরেক্ট হবে, ফলে শেয়ার করা লিংকটি সম্পূর্ণ anonymous থাকবে।</p>
+                    <p id="wiki-intro-text" data-i18n="wikiIntro" class="text-indigo-500 font-bold border-b border-gray-100 dark:border-gray-700 pb-2">ডাটাবেস ছাড়াই আজীবন মেয়াদী শর্ট লিংক জেনারেট করার জন্য আধুনিক ব্রাউজার কম্প্রেশন অ্যালগরিদম ব্যবহার করে PrimeAccess তৈরি করা হয়েছে।</p>
+                    <p data-i18n="wikiStep1">১. আপনার কাঙ্ক্ষিত দীর্ঘ ড্রাইভ বা ডক লিংকটি বক্সে পেস্ট করুন।</p>
+                    <p data-i18n="wikiStep2">২. জেনারেট বাটনে ক্লিক করলে লিংকটি কম্প্রেস এবং এনক্রিপ্ট হয়ে ছোট আকারে রূপ নেবে।</p>
+                    <p data-i18n="wikiStep3">৩. কাস্টমার এই লিংকে ক্লিক করার সাথে সাথে ব্রাউজার এটিকে ব্যাকএন্ড ছাড়াই ডিকোড করে মূল ফাইলে রিডাইরেক্ট করে দেবে।</p>
                 </div>
             </div>
         </div>
-
     </main>
 
     <!-- Footer -->
@@ -92,13 +87,13 @@
         <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 w-full max-w-md shadow-2xl border border-gray-200 dark:border-gray-700 relative">
             <button id="btn-decoder-close" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 text-2xl leading-none font-bold cursor-pointer">&times;</button>
             <h3 data-i18n="decodeTitle" class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-4 text-center">লিংক ডিকোড করুন</h3>
-            <label data-i18n="decodeLabel" class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">LinkVault লিংক পেস্ট করুন</label>
+            <label data-i18n="decodeLabel" class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">PrimeAccess লিংক পেস্ট করুন</label>
             <input type="text" id="decoder-input" data-i18n="placeholderDecode" placeholder="আপনার এনকোডেড লিংক এখানে পেস্ট করুন..." class="w-full p-3 rounded-lg bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 mb-4">
             
             <div id="decode-result-box" class="mt-4">
                 <p data-i18n="decodeOriginal" class="text-xs text-indigo-500 font-semibold mb-1">অরিজিনাল লিংক:</p>
                 <div class="flex items-center space-x-2">
-                    <input type="text" id="decoded-link" readonly data-i18n="placeholderOriginal" placeholder="অরিজিনাল লিংক এখানে দেখাবে..." class="w-full p-2 text-sm rounded bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                    <input type="text" id="decoded-link" readonly data-i18n="placeholderOriginal" placeholder="অরিジナル লিংক এখানে দেখাবে..." class="w-full p-2 text-sm rounded bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300">
                     <button id="btn-decode-copy" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 text-sm rounded font-bold transition cursor-pointer whitespace-nowrap">Copy</button>
                 </div>
             </div>
@@ -117,32 +112,32 @@
 
         const translations = {
             bn: {
-                title: "🛡️ LinkVault", heading: "লিংক এনক্রিপ্ট করুন", 
+                title: "🚀 PrimeAccess", heading: "লিংক শর্ট ও এনক্রিপ্ট করুন", 
                 labelUrl: "গুগল ড্রাইভ, ডক বা যেকোনো ওয়েব লিংক",
                 placeholderUrl: "এখানে অরিজিনাল লিংক পেস্ট করুন...",
-                btnGenerate: "অ্যানোনিমাস লিংক তৈরি করুন",
-                dedicatedLink: "আপনার সুরক্ষিত লিংক:", btnCopy: "Copy & Test", wikiTitle: "📖 এটি কিভাবে কাজ করে?",
-                wikiIntro: "আমাদের প্রফেশনাল কোর্স বা গাইডের লিংকগুলো যেন কেউ সহজেই কপি বা চুরি করতে না পারে, সেজন্য LinkVault তৈরি করা হয়েছে। এটি অরিজিনাল লিংককে এনক্রিপ্ট করে হাইড করে রাখে।",
-                wikiStep1: "১. আপনার কাঙ্ক্ষিত গুগল ড্রাইভ, ডক বা যেকোনো ওয়েব লিংক বক্সে পেস্ট করুন।",
-                wikiStep2: "২. 'অ্যানোনিমাস লিংক তৈরি করুন' বাটনে ক্লিক করুন।",
-                wikiStep3: "৩. এনক্রিপ্টেড লিংকটি কপি করুন এবং শেয়ার করুন। লিংকটিতে ক্লিক করলে এটি স্বয়ংক্রিয়ভাবে অরিজিনাল ওয়েবসাইটে রিডাইরেক্ট হবে, ফলে শেয়ার করা লিংকটি সম্পূর্ণ anonymous থাকবে।",
+                btnGenerate: "শর্ট ও এনক্রিপ্ট করুন",
+                dedicatedLink: "আপনার শর্ট লিংক:", btnCopy: "Copy & Test", wikiTitle: "📖 এটি কিভাবে কাজ করে?",
+                wikiIntro: "ডাটাবেস ছাড়াই আজীবন মেয়াদী শর্ট লিংক জেনারেট করার জন্য আধুনিক ব্রাউজার কম্প্রেশন অ্যালগরিদম ব্যবহার করে PrimeAccess তৈরি করা হয়েছে।",
+                wikiStep1: "১. আপনার কাঙ্ক্ষিত দীর্ঘ ড্রাইভ বা ডক লিংকটি বক্সে পেস্ট করুন।",
+                wikiStep2: "২. জেনারেট বাটনে ক্লিক করলে লিংকটি কম্প্রেস এবং এনক্রিপ্ট হয়ে ছোট আকারে রূপ নেবে।",
+                wikiStep3: "৩. কাস্টমার এই লিংকে ক্লিক করার সাথে সাথে ব্রাউজার এটিকে ব্যাকএন্ড ছাড়াই ডিকোড করে মূল ফাইলে রিডাইরেক্ট করে দেবে।",
                 toast: "✅ লিংকটি কপি হয়েছে!",
-                decodeTitle: "লিংক ডিকোড করুন", decodeLabel: "LinkVault এনকোডেড লিংক পেস্ট করুন", decodeOriginal: "অরিজিনাল লিংক:",
-                placeholderDecode: "আপনার এনকোডেড লিংক এখানে পেস্ট করুন...", placeholderOriginal: "অরিজিনাল লিংক এখানে দেখাবে...",
-                toastDecode: "✅ অরিজিনাল লিংক কপি হয়েছে!"
+                decodeTitle: "লিংক ডিকোড করুন", decodeLabel: "PrimeAccess এনকোডেড লিংক পেস্ট করুন", decodeOriginal: "অরিজিনাল লিংক:",
+                placeholderDecode: "আপনার এনকোডেড লিংক এখানে পেস্ট করুন...", placeholderOriginal: "অরিジナル লিংক এখানে দেখাবে...",
+                toastDecode: "✅ অরিジナル লিংক কপি হয়েছে!"
             },
             en: {
-                title: "🛡️ LinkVault", heading: "Encrypt Your Link", 
+                title: "🚀 PrimeAccess", heading: "Shorten & Encrypt Link", 
                 labelUrl: "Google Drive, Docs, or any Web URL",
                 placeholderUrl: "Paste original link here...",
-                btnGenerate: "Generate Anonymous Link",
-                dedicatedLink: "Your Secure Link:", btnCopy: "Copy & Test", wikiTitle: "📖 How It Works?",
-                wikiIntro: "LinkVault is designed to protect your professional links from being easily copied from text by hiding them behind an encrypted URL.",
-                wikiStep1: "1. Paste your desired Google Drive, Docs, or web link into the box.",
-                wikiStep2: "2. Click on 'Generate Anonymous Link'.",
-                wikiStep3: "3. Copy and share the encrypted link. When someone clicks it, they will be seamlessly redirected to the original destination, keeping the shared link anonymous.",
+                btnGenerate: "Shorten & Encrypt",
+                dedicatedLink: "Your Short Link:", btnCopy: "Copy & Test", wikiTitle: "📖 How It Works?",
+                wikiIntro: "PrimeAccess uses modern browser compression streams to shorten and encrypt URLs to live forever without needing a database tier.",
+                wikiStep1: "1. Paste your long Google Drive or Document link into the input box.",
+                wikiStep2: "2. Click 'Shorten & Encrypt' to securely shrink the payload using native compression.",
+                wikiStep3: "3. Share the clean link. Upon opening, it securely decompresses and seamlessly redirects the client to the raw file destination.",
                 toast: "✅ Link copied successfully!",
-                decodeTitle: "Decode Link", decodeLabel: "Paste LinkVault Encoded Link", decodeOriginal: "Original Link:",
+                decodeTitle: "Decode Link", decodeLabel: "Paste PrimeAccess Encoded Link", decodeOriginal: "Original Link:",
                 placeholderDecode: "Paste your encoded URL here...", placeholderOriginal: "Original link will appear here...",
                 toastDecode: "✅ Original link copied!"
             }
@@ -186,7 +181,6 @@
             document.documentElement.classList.toggle('dark', currentTheme === 'dark');
         });
 
-        // Wiki Toggle logic
         document.getElementById('wiki-toggle').addEventListener('click', () => {
             const content = document.getElementById('wiki-content');
             const arrow = document.getElementById('wiki-arrow');
@@ -194,34 +188,71 @@
             arrow.classList.toggle('rotate-180');
         });
 
-        // Encryption / Decryption Functions (Custom XOR + Base64)
-        function encryptUrl(url) {
+        // Advanced Browser Native Compression + XOR Friction Encoding
+        async function compressAndEncrypt(url) {
+            // Apply simple XOR friction first
             let xorStr = "";
             for (let i = 0; i < url.length; i++) {
                 xorStr += String.fromCharCode(url.charCodeAt(i) ^ SALT_KEY.charCodeAt(i % SALT_KEY.length));
             }
-            return btoa(encodeURIComponent(xorStr));
+            
+            // Compress using native browser Deflate stream
+            const byteArray = new TextEncoder().encode(xorStr);
+            const cs = new CompressionStream('deflate');
+            const writer = cs.writable.getWriter();
+            writer.write(byteArray);
+            writer.close();
+            
+            const arrayBuffer = await new Response(cs.readable).arrayBuffer();
+            const u8Array = new Uint8Array(arrayBuffer);
+            
+            // Convert to URL-safe Base64
+            let binaryStr = "";
+            for (let i = 0; i < u8Array.length; i++) {
+                binaryStr += String.fromCharCode(u8Array[i]);
+            }
+            return btoa(binaryStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
-        function decryptUrl(encodedStr) {
+        async function decryptAndDecompress(encodedStr) {
             try {
-                let decodedUri = decodeURIComponent(atob(encodedStr));
-                let result = "";
-                for (let i = 0; i < decodedUri.length; i++) {
-                    result += String.fromCharCode(decodedUri.charCodeAt(i) ^ SALT_KEY.charCodeAt(i % SALT_KEY.length));
+                // Restore standard Base64 string format
+                let b64 = encodedStr.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                
+                const binaryStr = atob(b64);
+                const bytes = new Uint8Array(binaryStr.length);
+                for (let i = 0; i < binaryStr.length; i++) {
+                    bytes[i] = binaryStr.charCodeAt(i);
                 }
-                return result;
+                
+                // Decompress using native browser Deflate stream
+                const ds = new DecompressionStream('deflate');
+                const writer = ds.writable.getWriter();
+                writer.write(bytes);
+                writer.close();
+                
+                const arrayBuffer = await new Response(ds.readable).arrayBuffer();
+                const decryptedXorStr = new TextDecoder().decode(arrayBuffer);
+                
+                // Reverse XOR friction
+                let originalUrl = "";
+                for (let i = 0; i < decryptedXorStr.length; i++) {
+                    originalUrl += String.fromCharCode(decryptedXorStr.charCodeAt(i) ^ SALT_KEY.charCodeAt(i % SALT_KEY.length));
+                }
+                return originalUrl;
             } catch (e) { return null; }
         }
 
-        // Generation Logic
-        document.getElementById('btn-generate').addEventListener('click', () => {
+        // Generation Action
+        document.getElementById('btn-generate').addEventListener('click', async () => {
             const urlInput = document.getElementById('original-url').value.trim();
             if (!urlInput || !urlInput.startsWith('http')) { 
-                alert(currentLang === 'bn' ? "দয়া করে একটি সঠিক লিংক দিন (http/https সহ)!" : "Please enter a valid URL (with http/https)!"); 
+                alert(currentLang === 'bn' ? "দয়া করে একটি সঠিক লিংক দিন!" : "Please enter a valid URL!"); 
                 return; 
             }
-            const encodedData = encryptUrl(urlInput);
+            
+            const encodedData = await compressAndEncrypt(urlInput);
             const finalLink = `${window.location.origin}${window.location.pathname}?link=${encodedData}`;
             
             document.getElementById('generated-link').value = finalLink;
@@ -236,18 +267,18 @@
             });
         });
 
-        // Decoder logic
+        // Decoder Modal Action
         const decoderModal = document.getElementById('decoder-modal');
         document.getElementById('btn-decoder-open').addEventListener('click', () => { decoderModal.classList.remove('hidden'); });
         document.getElementById('btn-decoder-close').addEventListener('click', () => { decoderModal.classList.add('hidden'); });
         
-        document.getElementById('decoder-input').addEventListener('input', (e) => {
+        document.getElementById('decoder-input').addEventListener('input', async (e) => {
             const url = e.target.value;
             const match = url.match(/[?&]link=([^&]+)/);
             const decodedInput = document.getElementById('decoded-link');
             
             if (match) {
-                const originalUrl = decryptUrl(match[1]);
+                const originalUrl = await decryptAndDecompress(match[1]);
                 decodedInput.value = originalUrl ? originalUrl : "";
             } else { 
                 decodedInput.value = ""; 
@@ -264,22 +295,24 @@
             }
         });
 
-        // Init: Check URL Params for Redirect
-        const urlParams = new URLSearchParams(window.location.search);
-        const encodedLinkData = urlParams.get('link');
+        // Init Lifecycle: Watch URL Parameters for Redirect Action
+        (async function initRedirectCheck() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const encodedLinkData = urlParams.get('link');
 
-        if (encodedLinkData) {
-            const originalUrl = decryptUrl(encodedLinkData);
-            
-            if (originalUrl) {
-                // Instantly redirect the user to the original website
-                window.location.replace(originalUrl);
+            if (encodedLinkData) {
+                const originalUrl = await decryptAndDecompress(encodedLinkData);
+                if (originalUrl) {
+                    window.location.replace(originalUrl);
+                } else {
+                    alert("ভুল লিংক বা ডেটা করাপ্টেড!");
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    document.getElementById('generator-view').classList.remove('hidden');
+                }
             } else {
-                alert("ভুল লিংক বা ডেটা করাপ্টেড!");
-                // Remove the URL parameter so the UI loads cleanly
-                window.history.replaceState({}, document.title, window.location.pathname);
+                document.getElementById('generator-view').classList.remove('hidden');
             }
-        }
+        })();
     </script>
 </body>
 </html>
